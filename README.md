@@ -10,7 +10,8 @@ This is my entry for the [Quantum One-Liner Sprint](https://make.fun/bounty/u-ad
 
 ## The line
 
-> My qubits and I went to couples therapy. The therapist said we were too entangled; we keep finishing each other's sentences before she asks them.
+> My qubits and I went to couples therapy. The therapist said we were too
+> entangled; we keep finishing each other's sentences before she asks them.
 
 145 characters, one line, no setup the joke does not need. The humour
 turns on entanglement doing double duty: in physics it means two qubits
@@ -65,12 +66,12 @@ SHA-256 fingerprint, so the output can be checked byte for byte.
 
 ## Usage
 
-```sh
+~~~bash
 python3 main.py                        # write to /output/entry.txt
 python3 main.py --output entry.txt     # write somewhere else
 python3 main.py --show-scores          # print the candidate table
 python3 main.py --dry-run              # pick and gate, write nothing
-```
+~~~
 
 No third-party packages are needed; the standard library is enough.
 Python 3.8 or newer works.
@@ -99,11 +100,11 @@ arithmetic instead of taking my word for it.
 
 Reproduce the entry and check it byte for byte:
 
-```sh
+~~~bash
 python3 main.py --output /tmp/entry.txt
 wc -c /tmp/entry.txt          # 145
 sha256sum /tmp/entry.txt      # 3707fddfe0ecd932893e2e59ae638971086ef1a0a268cf5ee9649448466ab9d9
-```
+~~~
 
 The fingerprint above is the SHA-256 of the winning line itself. If
 the file you produce hashes to anything else, the line changed and the
@@ -115,14 +116,14 @@ entry file lands where the harness expects it.
 
 ## Repository layout
 
-```
+~~~
 quantum-one-liner-sprint-v2/
 ├── main.py            # the entry program: roster, ratings, gate, write
 ├── README.md          # this file
 ├── LICENSE            # MIT
 └── .makefun/
     └── owner.json     # bounty owner wallet
-```
+~~~
 
 ## A note on this version
 

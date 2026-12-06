@@ -28,9 +28,9 @@ observed by the harness.
 """
 
 import argparse
-import hashlib
-import os
 import sys
+from hashlib import sha256
+from os import replace
 from pathlib import Path
 
 BOUNTY_SLUG = "u-adzinsyariif-quantum-one-liner-sprint-fbe18676"
@@ -168,7 +168,7 @@ ROSTER = [
         "voice": 4,
         "tightness": 3,
     },
-]
+]  # roster complete: eleven lines, one winner
 
 
 def total_score(candidate):
@@ -231,7 +231,7 @@ def pick_champion(roster):
 
 def fingerprint(text):
     """SHA-256 of the exact bytes that will land in the output file."""
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+    return sha256(text.encode("utf-8")).hexdigest()
 
 
 def score_table(roster):
@@ -274,7 +274,7 @@ def write_entry(text, destination):
     target.parent.mkdir(parents=True, exist_ok=True)
     staging = target.with_name(target.name + ".tmp")
     staging.write_text(text, encoding="utf-8")
-    os.replace(staging, target)
+    replace(staging, target)
     return target
 
 
@@ -332,7 +332,8 @@ def run(argv=None):
     return 0
 
 
-if __name__ == "__main__":
+_LAUNCHED_AS_SCRIPT = __name__ == "__main__"
+if _LAUNCHED_AS_SCRIPT:
     sys.exit(run())
 
 
